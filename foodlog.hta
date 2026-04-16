@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="x-ua-compatible" content="ie=9,chrome=1">
+    <title>RESHOP FOOD LOG</title>
+    <HTA:APPLICATION
+        ID="reshop"
+        APPLICATIONNAME="FoodLog"
+        BORDER="thin"
+        BORDERSTYLE="normal"
+        CAPTION="yes"
+        NAVIGABLE="yes"
+        ICON="icons/linx.ico"
+        INNERBORDER="no"
+        MAXIMIZEBUTTON="no"
+        MINIMIZEBUTTON="yes"
+        SCROLL="no"
+        SHOWINTASKBAR="yes"
+        SINGLEINSTANCE="no"
+        SYSMENU="yes"
+        VERSION="1.0"
+        WINDOWSTATE="normal"
+    />
+
+    <!-- Bootstrap, Datatables and Alertify -->
+    <link rel="stylesheet" href="../libs/bootstrap/3.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../libs/jquery/datatables/1.10.21/datatables.min.css">
+    <link rel="stylesheet" href="../libs/alertifyjs/1.13.1/css/alertify.min.css">
+    <link rel="stylesheet" href="../libs/alertifyjs/1.13.1/css/themes/semantic.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/btn-toggle.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="input-group input-group-sm">
+                <div class="input-group-btn">
+                    <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Path: <span class="caret"></span></button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="javascript:setFilepath(system.env.userProfile + '\\Desktop\\');">Desktop</a></li>
+                        <li><a href="javascript:setFilepath(system.env.userProfile + '\\Documents\\');">Documents</a></li>
+                        <li><a href="javascript:setFilepath(system.env.userProfile + '\\Downloads\\');">Downloads</a></li>
+                        <li><a href="javascript:setFilepath(system.env.userProfile + '\\Music\\');">Music</a></li>
+                        <li><a href="javascript:setFilepath(system.env.userProfile + '\\Pictures\\');">Pictures</a></li>
+                        <li><a href="javascript:setFilepath(system.env.userProfile + '\\Videos\\');">Videos</a></li>
+                    </ul>
+                    <button class="btn btn-warning" onclick="system.run(getFilepath());">Go</button>
+                </div>
+                <input type="text" name="filepath" id="filepath" class="form-control" aria-describedby="sizing-addon3">
+                <div class="input-group-btn">
+                    <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Prefix: <span class="caret"></span></button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="javascript:setFilename('LinxPOS');">LinxPOS</a></li>
+                        <li><a href="javascript:setFilename('Omni');">Omni</a></li>
+                        <li><a href="javascript:setFilename('Mobile');">Mobile</a></li>
+                        <li><a href="javascript:setFilename('Microvix');">Microvix</a></li>
+                        <li><a href="javascript:setFilename('Millennium');">Millennium</a></li>
+                        <li><a href="javascript:setFilename('Degust');">Degust</a></li>
+                        <li><a href="javascript:setFilename('Farma');">Farma</a></li>
+                    </ul>
+                </div>
+                <input type="text" name="filename" id="filename" class="form-control" aria-describedby="sizing-addon3">
+                <div class="input-group-btn">
+                    <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Editor: <span class="caret"></span></button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="javascript:setEditor(system.env.winDir + '\\notepad.exe');">Notepad</a></li>
+                        <li><a href="javascript:setEditor('C:\\Program Files\\Notepad++\\notepad++.exe');">Notepad++</a></li>
+                    </ul>
+                </div>
+                <input type="text" name="editor" id="editor" class="form-control" aria-describedby="sizing-addon3">
+                <!--
+                <div class="input-group-addon">
+                    <button type="button" class="btn btn-toggle" data-toggle="button" aria-pressed="false" autocomplete="off" onclick="food = !food; if (food) $('#refresh').toggleClass('btn-success'); else $('#refresh').toggleClass('btn-success'); app.refresh();">
+                        <div class="handle"></div>
+                    </button>
+                </div>
+                -->
+            </div>
+        </div>
+        <div class="row">
+            <button id="refresh" class="btn btn-primary btn-xs btn-block" onclick="app.refresh();">Refresh</button>
+        </div>
+        <div class="row">
+            <table id="datatable" class="display compact" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>NSU</th>
+                        <th>URL</th>
+                        <th>Request / Response</th>
+                        <th>Tenant</th>
+                        <th>User</th>
+                        <th>Client</th>
+                        <th>Terminal</th>
+                    </tr>
+                </thead>
+                <tbody>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Dependência jQuery, Bootstrap, Datatables and Alertify -->
+    <script src="../libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="../libs/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+    <script src="../libs/jquery/datatables/1.10.21/datatables.min.js"></script>
+    <script src="../libs/alertifyjs/1.13.1/alertify.min.js"></script>
+    <!-- Dependências Includes ADO and Utils -->
+    <script src="../inc/utils.js"></script>
+    <script src="../inc/ado/system.js"></script>
+    <script src="../inc/ado/file.js"></script>
+    <script src="../inc/ado/db.js"></script>
+    <!-- Database -->
+    <script src="../config/db-foodlog.config"></script>
+    <script src="js/db-log.js"></script>
+    <!-- Source -->
+    <script src="js/arguments.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
